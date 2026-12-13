@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Automated verifier for Awesome Cozy UI submissions.
+// Automated verifier for Awesome Goozz UI submissions.
 //
 // For each entry it checks the schema, a public GitHub repository, an OSI-approved open-source
-// license, a live HTTPS URL, verifiable Cozy UI usage in the repository and an optional preview image.
+// license, a live HTTPS URL, verifiable Goozz UI usage in the repository and an optional preview image.
 //
 // Modes:
 //   node scripts/verify-awesome.mjs                    every entry in data/projects.json (online)
@@ -17,11 +17,11 @@ import { fileURLToPath } from "node:url";
 import { parseIssueForm } from "./parse-issue.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const USER_AGENT = "awesome-cozy-ui-verifier";
+const USER_AGENT = "awesome-goozz-ui-verifier";
 const HTTP_TIMEOUT_MS = 12000;
 
 export const VALID_CATEGORIES = new Set(["3d-spatial", "2d-games", "simulations", "tools-templates"]);
-/** `in-repo` is for the official examples that live inside the cozy-ui repository itself. */
+/** `in-repo` is for the official examples that live inside the goozz-ui repository itself. */
 export const VALID_USAGE = new Set(["npm-package", "shadcn-registry", "spatial", "css-only", "in-repo"]);
 export const OSI_LICENSES = new Set([
   "MIT",
@@ -44,15 +44,15 @@ export const OSI_LICENSES = new Set([
   "Artistic-2.0",
 ]);
 
-const COZY_SIGNATURES = [
-  { label: "Cozy Spatial import or dependency (@0xtrou/cozy-ui/spatial)", re: /@0xtrou\/cozy-ui\/spatial/ },
-  { label: "Cozy UI npm package (@0xtrou/cozy-ui)", re: /@0xtrou\/cozy-ui/ },
-  { label: "Cozy UI shadcn GitHub Registry item", re: /(?:0xtrou|Cozy-UI-Framework)\/cozy-ui\/[a-z0-9-]+/ },
-  { label: "legacy @cozy registry namespace", re: /"@cozy"\s*:/ },
-  { label: "Cozy UI stylesheet (cozy.css)", re: /cozy\.css/ },
-  { label: "Cozy UI component classes (cz-button, cz-card, cz-gameshell, …)", re: /\bcz-(?:button|card|gameshell|knob|gauge|inventory|dialog|sheet)\b/ },
-  { label: "Cozy UI design tokens (--cz-surface, --cz-outline, data-palette)", re: /--cz-(?:surface|outline|primary)|data-palette=/ },
-  { label: "Cozy UI or Cozy Spatial component import", re: /\b(?:GameShell|CozySoundProvider|SpatialButton|SpatialGauge|SpatialPanel|SelectionProvider)\b/ },
+const GOOZZ_SIGNATURES = [
+  { label: "Goozz Spatial import or dependency (@goozz-ui/ui/spatial)", re: /@goozz-ui\/ui\/spatial/ },
+  { label: "Goozz UI npm package (@goozz-ui/ui)", re: /@goozz-ui\/ui/ },
+  { label: "Goozz UI shadcn GitHub Registry item", re: /goozz-ui\/goozz-ui\/[a-z0-9-]+/ },
+  { label: "Goozz shadcn registry namespace (@goozz)", re: /"@goozz"\s*:/ },
+  { label: "Goozz UI stylesheet (goozz.css)", re: /goozz\.css/ },
+  { label: "Goozz UI component classes (gz-button, gz-card, gz-gameshell, …)", re: /\bgz-(?:button|card|gameshell|knob|gauge|inventory|dialog|sheet)\b/ },
+  { label: "Goozz UI design tokens (--gz-surface, --gz-outline, data-palette)", re: /--gz-(?:surface|outline|primary)|data-palette=/ },
+  { label: "Goozz UI or Goozz Spatial component import", re: /\b(?:GameShell|GoozzSoundProvider|SpatialButton|SpatialGauge|SpatialPanel|SelectionProvider)\b/ },
 ];
 
 // Used only when GitHub cannot classify the LICENSE file (it reports NOASSERTION or "Other").
@@ -118,9 +118,9 @@ export function isPublicHttpsUrl(raw) {
   }
 }
 
-export function detectCozyProof(content) {
+export function detectGoozzProof(content) {
   if (typeof content !== "string" || !content) return null;
-  for (const sig of COZY_SIGNATURES) {
+  for (const sig of GOOZZ_SIGNATURES) {
     if (sig.re.test(content)) return sig.label;
   }
   return null;
@@ -156,8 +156,8 @@ export function validateProjectSchema(project, seenSlugs = new Set()) {
   if (!OSI_LICENSES.has(project.license)) {
     errors.push(`License "${project.license ?? ""}" is not in the OSI open-source allowlist (${[...OSI_LICENSES].slice(0, 8).join(", ")}, …).`);
   }
-  if (!VALID_USAGE.has(project.cozyUsage)) {
-    errors.push(`Invalid cozyUsage "${project.cozyUsage ?? ""}" (allowed: ${[...VALID_USAGE].join(", ")}).`);
+  if (!VALID_USAGE.has(project.goozzUsage)) {
+    errors.push(`Invalid goozzUsage "${project.goozzUsage ?? ""}" (allowed: ${[...VALID_USAGE].join(", ")}).`);
   }
   if (
     !project.author?.name ||
@@ -174,8 +174,8 @@ export function validateProjectSchema(project, seenSlugs = new Set()) {
   if (project.previewImage && !isPublicHttpsUrl(project.previewImage)) {
     errors.push(`previewImage must be a public HTTPS URL (got "${project.previewImage}").`);
   }
-  if (project.cozyProofPath && (project.cozyProofPath.includes("..") || project.cozyProofPath.startsWith("/"))) {
-    errors.push(`cozyProofPath must be a clean repo-relative file path (got "${project.cozyProofPath}").`);
+  if (project.goozzProofPath && (project.goozzProofPath.includes("..") || project.goozzProofPath.startsWith("/"))) {
+    errors.push(`goozzProofPath must be a clean repo-relative file path (got "${project.goozzProofPath}").`);
   }
   return errors;
 }
@@ -298,16 +298,16 @@ export async function verifyProjectOnline(project) {
     checks.push({ name: "Live playable URL", ok: false, detail: `Unreachable: ${err.message}` });
   }
 
-  // 4. Verifiable Cozy UI usage in the repository
+  // 4. Verifiable Goozz UI usage in the repository
   try {
     const candidates = [
-      ...(project.cozyProofPath ? [project.cozyProofPath] : []),
+      ...(project.goozzProofPath ? [project.goozzProofPath] : []),
       "package.json",
       "components.json",
       "index.html",
       "src/index.css",
-      "src/styles/cozy.css",
-      "styles/cozy.css",
+      "src/styles/goozz.css",
+      "styles/goozz.css",
       "app/globals.css",
     ];
     let proof = null;
@@ -315,7 +315,7 @@ export async function verifyProjectOnline(project) {
     for (const p of [...new Set(candidates)]) {
       const content = await fetchGitHubFile(gh.owner, gh.repo, p);
       if (content === RATE_LIMIT_HINT) rateLimited = true;
-      const match = detectCozyProof(content);
+      const match = detectGoozzProof(content);
       if (match) {
         proof = { path: p, match };
         break;
@@ -324,11 +324,11 @@ export async function verifyProjectOnline(project) {
     if (!proof && !rateLimited) {
       const tree = await githubJson(`/repos/${gh.owner}/${gh.repo}/git/trees/${encodeURIComponent(defaultBranch)}?recursive=1`);
       const files = (tree.body?.tree ?? []).filter((n) => n.type === "blob").map((n) => n.path);
-      const cozyFile = files.find((p) => /(?:^|\/)cozy\.css$/i.test(p));
-      if (cozyFile) proof = { path: cozyFile, match: "Cozy UI stylesheet file present in repo" };
+      const goozzFile = files.find((p) => /(?:^|\/)goozz\.css$/i.test(p));
+      if (goozzFile) proof = { path: goozzFile, match: "Goozz UI stylesheet file present in repo" };
       else {
         for (const pf of files.filter((p) => /(?:^|\/)package\.json$/.test(p) && !p.includes("node_modules/")).slice(0, 5)) {
-          const match = detectCozyProof(await fetchGitHubFile(gh.owner, gh.repo, pf));
+          const match = detectGoozzProof(await fetchGitHubFile(gh.owner, gh.repo, pf));
           if (match) {
             proof = { path: pf, match };
             break;
@@ -338,15 +338,15 @@ export async function verifyProjectOnline(project) {
     }
     checks.push(
       proof
-        ? { name: "Cozy UI usage", ok: true, detail: `Verified ${proof.match} in \`${proof.path}\`` }
+        ? { name: "Goozz UI usage", ok: true, detail: `Verified ${proof.match} in \`${proof.path}\`` }
         : {
-            name: "Cozy UI usage",
+            name: "Goozz UI usage",
             ok: false,
-            detail: `Could not find @0xtrou/cozy-ui, a Cozy UI registry item, cozy.css or cz-* usage in the repository${rateLimited ? RATE_LIMIT_HINT : ". Set cozyProofPath to the file that uses Cozy UI"}.`,
+            detail: `Could not find @goozz-ui/ui, a Goozz UI registry item, goozz.css or gz-* usage in the repository${rateLimited ? RATE_LIMIT_HINT : ". Set goozzProofPath to the file that uses Goozz UI"}.`,
           },
     );
   } catch (err) {
-    checks.push({ name: "Cozy UI usage", ok: false, detail: `Request failed: ${err.message}` });
+    checks.push({ name: "Goozz UI usage", ok: false, detail: `Request failed: ${err.message}` });
   }
 
   // 5. Optional preview image
@@ -370,7 +370,7 @@ const safe = (s) => String(s ?? "").replace(/@/g, "@\u200b");
 export function formatMarkdownReport(results) {
   const allPassed = results.length > 0 && results.every((r) => r.ok);
   const lines = [
-    `## ${allPassed ? "Verified" : "Verification failed"}: Awesome Cozy UI`,
+    `## ${allPassed ? "Verified" : "Verification failed"}: Awesome Goozz UI`,
     "",
     allPassed
       ? "Every automated check passed. A maintainer can now add the entry below."
@@ -382,7 +382,7 @@ export function formatMarkdownReport(results) {
     if (r.schemaErrors.length) {
       for (const e of r.schemaErrors) lines.push(`- :x: **Schema**: ${safe(e)}`);
     } else {
-      lines.push(`- :white_check_mark: **Schema**: valid entry (\`${safe(r.slug)}\`, \`${safe(r.category)}\`, \`${safe(r.cozyUsage)}\`)`);
+      lines.push(`- :white_check_mark: **Schema**: valid entry (\`${safe(r.slug)}\`, \`${safe(r.category)}\`, \`${safe(r.goozzUsage)}\`)`);
     }
     for (const c of r.onlineChecks) {
       lines.push(`- ${c.ok ? ":white_check_mark:" : ":x:"} **${c.name}**: ${safe(c.detail)}`);
@@ -408,7 +408,7 @@ async function verifyEntry(entry, { offline, withChecklist }) {
       onlineChecks = [{ name: "Verification", ok: false, detail: `The verifier stopped with an error: ${err.message}` }];
     }
   }
-  return { slug: entry.slug, name: entry.name, category: entry.category, cozyUsage: entry.cozyUsage, schemaErrors, onlineChecks, ok: schemaErrors.length === 0 && onlineChecks.every((c) => c.ok) };
+  return { slug: entry.slug, name: entry.name, category: entry.category, goozzUsage: entry.goozzUsage, schemaErrors, onlineChecks, ok: schemaErrors.length === 0 && onlineChecks.every((c) => c.ok) };
 }
 
 async function main() {
@@ -450,7 +450,7 @@ async function main() {
         onlineChecks = [{ name: "Verification", ok: false, detail: `The verifier stopped with an error: ${err.message}` }];
       }
     }
-    results.push({ slug: p.slug, name: p.name, category: p.category, cozyUsage: p.cozyUsage, schemaErrors, onlineChecks, ok: schemaErrors.length === 0 && onlineChecks.every((c) => c.ok) });
+    results.push({ slug: p.slug, name: p.name, category: p.category, goozzUsage: p.goozzUsage, schemaErrors, onlineChecks, ok: schemaErrors.length === 0 && onlineChecks.every((c) => c.ok) });
   }
 
   const allOk = results.every((r) => r.ok);

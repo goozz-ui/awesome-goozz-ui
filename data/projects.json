@@ -4,35 +4,35 @@
     {
       "id": "3d-spatial",
       "title": "3D / VR / AR & Spatial",
-      "description": "WebGL, React Three Fiber, VR and AR apps using Cozy Spatial or 3D + 2D hybrid HUDs."
+      "description": "WebGL, React Three Fiber, VR and AR apps using Goozz Spatial or 3D + 2D hybrid HUDs."
     },
     {
       "id": "2d-games",
       "title": "Playable 2D Games",
-      "description": "Open-source web games built with Cozy UI components and the Cozy Game Kit."
+      "description": "Open-source web games built with Goozz UI components and the Goozz Game Kit."
     },
     {
       "id": "simulations",
       "title": "Simulations & Dashboards",
-      "description": "Interactive control rooms, sandboxes and telemetry apps powered by Cozy controls."
+      "description": "Interactive control rooms, sandboxes and telemetry apps powered by Goozz controls."
     },
     {
       "id": "tools-templates",
       "title": "Starters, Tools & Templates",
-      "description": "Open-source game starters, editors, themes and templates built around Cozy UI."
+      "description": "Open-source game starters, editors, themes and templates built around Goozz UI."
     }
   ],
   "projects": [
     {
-      "slug": "cozy-pump-station",
+      "slug": "goozz-pump-station",
       "name": "Pump Station (3D / VR / AR)",
       "tagline": "3D pump station with a Test button and a pressure gauge mounted on the machine, a synced 2D schematic, chart and inspector panel, plus VR and AR placement modes.",
       "category": "3d-spatial",
-      "repoUrl": "https://github.com/Cozy-UI-Framework/cozy-ui",
-      "liveUrl": "https://cozy-ui-framework.github.io/cozy-ui/demos/pump-station/",
+      "repoUrl": "https://github.com/goozz-ui/goozz-ui",
+      "liveUrl": "https://www.goozz.io/demos/pump-station/",
       "license": "MIT",
-      "cozyUsage": "in-repo",
-      "cozyProofPath": "src/docs/examples/demo-pump-station.tsx",
+      "goozzUsage": "in-repo",
+      "goozzProofPath": "src/docs/examples/demo-pump-station.tsx",
       "author": {
         "name": "0xtrou",
         "github": "0xtrou"
@@ -41,15 +41,15 @@
       "official": true
     },
     {
-      "slug": "cozy-tiny-farm",
+      "slug": "goozz-tiny-farm",
       "name": "Tiny Farm",
       "tagline": "Idle farming web game: plant crops, wait for them to grow, harvest, buy upgrades in a sheet and pick a reward card when you level up.",
       "category": "2d-games",
-      "repoUrl": "https://github.com/Cozy-UI-Framework/cozy-ui",
-      "liveUrl": "https://cozy-ui-framework.github.io/cozy-ui/demos/tiny-farm/",
+      "repoUrl": "https://github.com/goozz-ui/goozz-ui",
+      "liveUrl": "https://www.goozz.io/demos/tiny-farm/",
       "license": "MIT",
-      "cozyUsage": "in-repo",
-      "cozyProofPath": "src/docs/examples/demo-farm.tsx",
+      "goozzUsage": "in-repo",
+      "goozzProofPath": "src/docs/examples/demo-farm.tsx",
       "author": {
         "name": "0xtrou",
         "github": "0xtrou"
@@ -58,15 +58,15 @@
       "official": true
     },
     {
-      "slug": "cozy-memory-match",
+      "slug": "goozz-memory-match",
       "name": "Memory Match",
       "tagline": "Card-flipping memory puzzle: cards flip in 3D, matches wobble, and a dialog scores you with stars.",
       "category": "2d-games",
-      "repoUrl": "https://github.com/Cozy-UI-Framework/cozy-ui",
-      "liveUrl": "https://cozy-ui-framework.github.io/cozy-ui/demos/memory-match/",
+      "repoUrl": "https://github.com/goozz-ui/goozz-ui",
+      "liveUrl": "https://www.goozz.io/demos/memory-match/",
       "license": "MIT",
-      "cozyUsage": "in-repo",
-      "cozyProofPath": "src/docs/examples/demo-memory.tsx",
+      "goozzUsage": "in-repo",
+      "goozzProofPath": "src/docs/examples/demo-memory.tsx",
       "author": {
         "name": "0xtrou",
         "github": "0xtrou"
@@ -75,15 +75,15 @@
       "official": true
     },
     {
-      "slug": "cozy-bop-the-mole",
+      "slug": "goozz-bop-the-mole",
       "name": "Bop the Mole",
       "tagline": "Reflex arcade game: tap the moles before they hide, 30 seconds a round, three difficulties, a timer bar and a score dialog.",
       "category": "2d-games",
-      "repoUrl": "https://github.com/Cozy-UI-Framework/cozy-ui",
-      "liveUrl": "https://cozy-ui-framework.github.io/cozy-ui/demos/bop-the-mole/",
+      "repoUrl": "https://github.com/goozz-ui/goozz-ui",
+      "liveUrl": "https://www.goozz.io/demos/bop-the-mole/",
       "license": "MIT",
-      "cozyUsage": "in-repo",
-      "cozyProofPath": "src/docs/examples/demo-mole.tsx",
+      "goozzUsage": "in-repo",
+      "goozzProofPath": "src/docs/examples/demo-mole.tsx",
       "author": {
         "name": "0xtrou",
         "github": "0xtrou"

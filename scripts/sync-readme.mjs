@@ -7,34 +7,34 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const AWESOME_REPO = "https://github.com/Cozy-UI-Framework/awesome-cozy-ui";
-const COZY_REPO = "https://github.com/Cozy-UI-Framework/cozy-ui";
+const AWESOME_REPO = "https://github.com/goozz-ui/awesome-goozz-ui";
+const GOOZZ_REPO = "https://github.com/goozz-ui/goozz-ui";
 const SUBMIT_URL = `${AWESOME_REPO}/issues/new?template=submit-project.yml`;
 
 const USAGE_LABEL = {
-  "npm-package": "npm (`@0xtrou/cozy-ui`)",
+  "npm-package": "npm (`@goozz-ui/ui`)",
   "shadcn-registry": "shadcn GitHub Registry",
-  spatial: "Cozy Spatial (`@0xtrou/cozy-ui/spatial`)",
-  "css-only": "CSS only (`cozy.css`)",
-  "in-repo": "Cozy UI source (official example)",
+  spatial: "Goozz Spatial (`@goozz-ui/ui/spatial`)",
+  "css-only": "CSS only (`goozz.css`)",
+  "in-repo": "Goozz UI source (official example)",
 };
 
 const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 
 export function renderReadme(data) {
   const lines = [
-    "# Awesome Cozy UI",
+    "# Awesome Goozz UI",
     "",
-    `[![Verified Open-Source Showcase](https://img.shields.io/badge/Cozy%20UI-Verified%20Open--Source-b9522e?style=flat-square)](${COZY_REPO})`,
+    `[![Verified Open-Source Showcase](https://img.shields.io/badge/Goozz%20UI-Verified%20Open--Source-b9522e?style=flat-square)](${GOOZZ_REPO})`,
     `[![Submit your project](https://img.shields.io/badge/Submit-Issue%20or%20PR-3b7d44?style=flat-square)](${SUBMIT_URL})`,
     "",
-    `A curated, automatically verified showcase of open-source web games, 3D / VR / AR experiences, simulations and tools built with [**Cozy UI**](${COZY_REPO}).`,
+    `A curated, automatically verified showcase of open-source web games, 3D / VR / AR experiences, simulations and tools built with [**Goozz UI**](${GOOZZ_REPO}).`,
     "",
-    "> Every listed project is public and open-source (OSI-approved license), live over HTTPS, and checked by CI for Cozy UI usage.",
+    "> Every listed project is public and open-source (OSI-approved license), live over HTTPS, and checked by CI for Goozz UI usage.",
     "",
-    "## Submit your Cozy UI project",
+    "## Submit your Goozz UI project",
     "",
-    `- **Issue form (no Git needed):** open [Submit a Cozy UI Project](${SUBMIT_URL}). CI checks your repository, license, live URL and Cozy UI usage, then comments the result and adds the \`verified\` label when everything passes.`,
+    `- **Issue form (no Git needed):** open [Submit a Goozz UI Project](${SUBMIT_URL}). CI checks your repository, license, live URL and Goozz UI usage, then comments the result and adds the \`verified\` label when everything passes.`,
     "- **Pull request:** add an entry to [`data/projects.json`](./data/projects.json), run `pnpm readme:sync && pnpm verify`, and open a pull request. See [CONTRIBUTING.md](./CONTRIBUTING.md).",
     "",
     "## Contents",
@@ -63,7 +63,7 @@ export function renderReadme(data) {
       const tags = p.tags.map((t) => `\`${t}\``).join(" ");
       const desc = `${cell(p.tagline)} — by ${authorLink} (${tags})`;
       const links = `[Play](${p.liveUrl}) · [Source](${p.repoUrl})`;
-      lines.push(`| **${cell(p.name)}**${badge} | ${desc} | ${USAGE_LABEL[p.cozyUsage] ?? cell(p.cozyUsage)} | \`${p.license}\` | ${links} |`);
+      lines.push(`| **${cell(p.name)}**${badge} | ${desc} | ${USAGE_LABEL[p.goozzUsage] ?? cell(p.goozzUsage)} | \`${p.license}\` | ${links} |`);
     }
     lines.push("");
   }
@@ -75,15 +75,15 @@ export function renderReadme(data) {
     "",
     "1. **Public GitHub repository and OSI open-source license** checked against the GitHub API, with a fallback to the `LICENSE` file text when GitHub cannot classify it.",
     "2. **Live HTTPS URL** reachable with HTTP 2xx or 3xx, rejecting localhost and private addresses.",
-    "3. **Cozy UI usage** confirmed in `package.json`, `components.json`, `cozy.css` or source files (or the path named in `cozyProofPath`).",
+    "3. **Goozz UI usage** confirmed in `package.json`, `components.json`, `goozz.css` or source files (or the path named in `goozzProofPath`).",
     "4. **Synced README**: `README.md` is generated from `data/projects.json` by `pnpm readme:sync`.",
     "",
     "## Links",
     "",
-    `- [Cozy UI Repository](${COZY_REPO})`,
-    "- [Cozy UI Documentation & Playground](https://framework.solo.engineer/cozy-ui/)",
-    "- [Cozy UI on npm (`@0xtrou/cozy-ui`)](https://www.npmjs.com/package/@0xtrou/cozy-ui)",
-    "- [Cozy UI MCP Server (`@0xtrou/cozy-ui-mcp`)](https://www.npmjs.com/package/@0xtrou/cozy-ui-mcp)",
+    `- [Goozz UI Repository](${GOOZZ_REPO})`,
+    "- [Goozz UI Documentation & Playground](https://www.goozz.io)",
+    "- [Goozz UI on npm (`@goozz-ui/ui`)](https://www.npmjs.com/package/@goozz-ui/ui)",
+    "- [Goozz UI MCP Server (`@goozz-ui/mcp`)](https://www.npmjs.com/package/@goozz-ui/mcp)",
     "",
   );
 

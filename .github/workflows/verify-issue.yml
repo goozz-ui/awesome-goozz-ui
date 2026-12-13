@@ -34,7 +34,7 @@ jobs:
             const fs = require("node:fs");
             const passed = "${{ steps.verify.outcome }}" === "success";
             const report = fs.readFileSync("issue-report.md", "utf8");
-            const marker = "<!-- awesome-cozy-ui-issue-verify -->";
+            const marker = "<!-- awesome-goozz-ui-issue-verify -->";
             const body = `${marker}\n${report}`;
             const comments = await github.rest.issues.listComments({
               owner: context.repo.owner,

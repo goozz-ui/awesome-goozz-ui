@@ -14,13 +14,13 @@ const CATEGORY_MAP = {
 
 const USAGE_MAP = {
   "npm-package": "npm-package",
-  "npm (@0xtrou/cozy-ui)": "npm-package",
+  "npm (@goozz-ui/ui)": "npm-package",
   "shadcn-registry": "shadcn-registry",
-  "shadcn github registry (cozy-ui-framework/cozy-ui/...)": "shadcn-registry",
+  "shadcn github registry (goozz-ui/goozz-ui/...)": "shadcn-registry",
   spatial: "spatial",
-  "cozy spatial (@0xtrou/cozy-ui/spatial)": "spatial",
+  "goozz spatial (@goozz-ui/ui/spatial)": "spatial",
   "css-only": "css-only",
-  "css only (cozy.css / cz-*)": "css-only",
+  "css only (goozz.css / gz-*)": "css-only",
 };
 
 function cleanValue(raw) {
@@ -64,9 +64,9 @@ export function parseIssueForm(body, issueAuthor = "") {
   const repoUrl = pick("open-source github repository url", "repository url", "repo url").replace(/\/+$/, "");
   const liveUrl = pick("live playable / demo url", "live url", "demo url");
   const license = pick("osi open-source license (spdx)", "license").split(/\s+/)[0];
-  const rawUsage = pick("how does it use cozy ui?", "cozy ui integration", "cozy usage").toLowerCase();
-  const cozyUsage = USAGE_MAP[rawUsage] ?? rawUsage;
-  const cozyProofPath = pick("cozy ui proof file path (optional)", "proof file path");
+  const rawUsage = pick("how does it use goozz ui?", "goozz ui integration", "goozz usage").toLowerCase();
+  const goozzUsage = USAGE_MAP[rawUsage] ?? rawUsage;
+  const goozzProofPath = pick("goozz ui proof file path (optional)", "proof file path");
   const previewImage = pick("preview screenshot / gif url (optional)", "screenshot url", "preview image");
   const rawTags = pick("tags (comma-separated)", "tags");
   const tags = rawTags
@@ -90,14 +90,14 @@ export function parseIssueForm(body, issueAuthor = "") {
     repoUrl,
     liveUrl,
     license,
-    cozyUsage,
+    goozzUsage,
     author: {
       name: authorName,
       github: githubHandle,
     },
     tags,
   };
-  if (cozyProofPath) entry.cozyProofPath = cozyProofPath.replace(/^\/+/, "");
+  if (goozzProofPath) entry.goozzProofPath = goozzProofPath.replace(/^\/+/, "");
   if (previewImage) entry.previewImage = previewImage;
 
   return { entry, checklistCheckedCount: checkedCount };

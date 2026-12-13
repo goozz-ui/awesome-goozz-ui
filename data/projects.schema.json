@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Awesome Cozy UI Projects",
+  "title": "Awesome Goozz UI Projects",
   "type": "object",
   "required": ["categories", "projects"],
   "properties": {
@@ -21,7 +21,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["slug", "name", "tagline", "category", "repoUrl", "liveUrl", "license", "cozyUsage", "author", "tags"],
+        "required": ["slug", "name", "tagline", "category", "repoUrl", "liveUrl", "license", "goozzUsage", "author", "tags"],
         "properties": {
           "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
           "name": { "type": "string", "minLength": 2, "maxLength": 80 },
@@ -30,8 +30,8 @@
           "repoUrl": { "type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$" },
           "liveUrl": { "type": "string", "pattern": "^https://" },
           "license": { "type": "string", "minLength": 2 },
-          "cozyUsage": { "type": "string", "enum": ["npm-package", "shadcn-registry", "spatial", "css-only", "in-repo"] },
-          "cozyProofPath": { "type": "string" },
+          "goozzUsage": { "type": "string", "enum": ["npm-package", "shadcn-registry", "spatial", "css-only", "in-repo"] },
+          "goozzProofPath": { "type": "string" },
           "previewImage": { "type": "string", "pattern": "^https://" },
           "official": { "type": "boolean" },
           "author": {
