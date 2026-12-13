@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  detectCozyProof,
+  detectGoozzProof,
   detectLicenseFromText,
   formatMarkdownReport,
   isPublicHttpsUrl,
@@ -18,14 +18,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("validateProjectSchema accepts valid entries and rejects bad URLs, licenses, or duplicate slugs", () => {
   const valid = {
-    slug: "cozy-dungeon",
-    name: "Cozy Dungeon",
-    tagline: "Open-source roguelike built with Cozy UI GameShell, Inventory and SkillTree.",
+    slug: "goozz-dungeon",
+    name: "Goozz Dungeon",
+    tagline: "Open-source roguelike built with Goozz UI GameShell, Inventory and SkillTree.",
     category: "2d-games",
-    repoUrl: "https://github.com/example-dev/cozy-dungeon",
-    liveUrl: "https://cozy-dungeon.example.com",
+    repoUrl: "https://github.com/example-dev/goozz-dungeon",
+    liveUrl: "https://goozz-dungeon.example.com",
     license: "MIT",
-    cozyUsage: "npm-package",
+    goozzUsage: "npm-package",
     author: { name: "Example Dev", github: "example-dev" },
     tags: ["roguelike", "rpg"],
   };
@@ -39,12 +39,12 @@ test("validateProjectSchema accepts valid entries and rejects bad URLs, licenses
     slug: "bad-entry",
     liveUrl: "http://localhost:3000",
     license: "Proprietary",
-    cozyProofPath: "../secret",
+    goozzProofPath: "../secret",
   };
   const errs = validateProjectSchema(bad, new Set());
   assert.ok(errs.some((e) => /liveUrl/i.test(e)));
   assert.ok(errs.some((e) => /OSI open-source/i.test(e)));
-  assert.ok(errs.some((e) => /cozyProofPath/i.test(e)));
+  assert.ok(errs.some((e) => /goozzProofPath/i.test(e)));
 });
 
 test("isPublicHttpsUrl blocks localhost, link-local, LAN IPs and plain HTTP", () => {
@@ -58,20 +58,21 @@ test("isPublicHttpsUrl blocks localhost, link-local, LAN IPs and plain HTTP", ()
 });
 
 test("parseGitHubRepo parses standard GitHub URLs and rejects others", () => {
-  assert.deepEqual(parseGitHubRepo("https://github.com/Cozy-UI-Framework/cozy-ui"), { owner: "Cozy-UI-Framework", repo: "cozy-ui" });
-  assert.deepEqual(parseGitHubRepo("https://github.com/0xtrou/cozy-ui/"), { owner: "0xtrou", repo: "cozy-ui" });
-  assert.equal(parseGitHubRepo("https://gitlab.com/Cozy-UI-Framework/cozy-ui"), null);
-  assert.equal(parseGitHubRepo("https://github.com/Cozy-UI-Framework/cozy-ui/tree/main"), null);
+  assert.deepEqual(parseGitHubRepo("https://github.com/goozz-ui/goozz-ui"), { owner: "goozz-ui", repo: "goozz-ui" });
+  assert.deepEqual(parseGitHubRepo("https://github.com/goozz-ui/awesome-goozz-ui/"), { owner: "goozz-ui", repo: "awesome-goozz-ui" });
+  assert.equal(parseGitHubRepo("https://gitlab.com/goozz-ui/goozz-ui"), null);
+  assert.equal(parseGitHubRepo("https://github.com/goozz-ui/goozz-ui/tree/main"), null);
 });
 
-test("detectCozyProof identifies npm, spatial, canonical and legacy GitHub Registry, and CSS-only usage", () => {
-  assert.ok(detectCozyProof(`{"dependencies":{"@0xtrou/cozy-ui":"^0.7.2"}}`));
-  assert.ok(detectCozyProof(`import { SpatialButton } from "@0xtrou/cozy-ui/spatial"`));
-  assert.ok(detectCozyProof(`npx shadcn@latest add Cozy-UI-Framework/cozy-ui/button`));
-  assert.ok(detectCozyProof(`npx shadcn@latest add 0xtrou/cozy-ui/button`));
-  assert.ok(detectCozyProof(`@import "./styles/cozy.css";`));
-  assert.ok(detectCozyProof(`<button class="cz-button cz-button--reward">Go</button>`));
-  assert.equal(detectCozyProof(`{"dependencies":{"react":"19.0.0"}}`), null);
+test("detectGoozzProof identifies npm, spatial, GitHub Registry, @goozz namespace and CSS-only usage", () => {
+  assert.ok(detectGoozzProof(`{"dependencies":{"@goozz-ui/ui":"^0.7.2"}}`));
+  assert.ok(detectGoozzProof(`import { SpatialButton } from "@goozz-ui/ui/spatial"`));
+  assert.ok(detectGoozzProof(`npx shadcn@latest add goozz-ui/goozz-ui/button`));
+  assert.ok(detectGoozzProof(`{"registries":{"@goozz":"https://www.goozz.io/r/{name}.json"}}`));
+  assert.ok(detectGoozzProof(`@import "./styles/goozz.css";`));
+  assert.ok(detectGoozzProof(`<button class="gz-button gz-button--reward">Go</button>`));
+  assert.equal(detectGoozzProof(`{"dependencies":{"react":"19.0.0"}}`), null);
+  assert.equal(detectGoozzProof(`<button class="btn btn-primary">Go</button>`), null);
 });
 
 test("detectLicenseFromText classifies standard texts and leaves unknown texts alone", () => {
@@ -91,7 +92,7 @@ Pump Station XR
 
 ### Short Description / Tagline
 
-Interactive 3D and WebXR industrial pump simulator built with Cozy Spatial and GameShell.
+Interactive 3D and WebXR industrial pump simulator built with Goozz Spatial and GameShell.
 
 ### Category
 
@@ -109,11 +110,11 @@ https://pump-xr.example.com
 
 MIT
 
-### How does it use Cozy UI?
+### How does it use Goozz UI?
 
-Cozy Spatial (@0xtrou/cozy-ui/spatial)
+Goozz Spatial (@goozz-ui/ui/spatial)
 
-### Cozy UI Proof File Path (optional)
+### Goozz UI Proof File Path (optional)
 
 package.json
 
@@ -133,13 +134,13 @@ _No response_
 
 - [x] The repository is public and uses an OSI-approved open-source license.
 - [x] The live URL is playable/accessible over HTTPS without paywalls or login blockers.
-- [x] The project genuinely uses Cozy UI (verifiable in the repository source or manifests).
+- [x] The project genuinely uses Goozz UI (verifiable in the repository source or manifests).
 `;
   const { entry, checklistCheckedCount } = parseIssueForm(issueBody, "example-dev");
   assert.equal(checklistCheckedCount, 3);
   assert.equal(entry.slug, "pump-station-xr");
   assert.equal(entry.category, "3d-spatial");
-  assert.equal(entry.cozyUsage, "spatial");
+  assert.equal(entry.goozzUsage, "spatial");
   assert.equal(entry.author.github, "example-dev");
   assert.deepEqual(entry.tags, ["3d", "webxr", "simulation"]);
   assert.deepEqual(validateProjectSchema(entry, new Set()), []);
@@ -151,7 +152,7 @@ test("formatMarkdownReport neutralises bare @-mentions and renders JSON block on
       slug: "demo",
       name: "Demo by @someone",
       category: "2d-games",
-      cozyUsage: "npm-package",
+      goozzUsage: "npm-package",
       schemaErrors: [],
       onlineChecks: [{ name: "Public GitHub repo", ok: true, detail: "owner/repo" }],
       ok: true,
