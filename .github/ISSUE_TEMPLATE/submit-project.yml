@@ -1,20 +1,20 @@
-name: Submit a Cozy UI Project
-description: Submit your open-source game, 3D/VR/AR experience, simulation, or template built with Cozy UI for automated verification.
+name: Submit a Goozz UI Project
+description: Submit your open-source game, 3D/VR/AR experience, simulation, or template built with Goozz UI for automated verification.
 title: "[Submit]: "
 labels: ["submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for sharing your project with the **Awesome Cozy UI** showcase!
-        An automated workflow will verify your **public GitHub repository**, **OSI open-source license**, **live playable URL**, and **Cozy UI usage** as soon as you submit.
+        Thanks for sharing your project with the **Awesome Goozz UI** showcase!
+        An automated workflow will verify your **public GitHub repository**, **OSI open-source license**, **live playable URL**, and **Goozz UI usage** as soon as you submit.
 
   - type: input
     id: name
     attributes:
       label: Project Name
       description: Short display name for your game, simulation, or tool (2-80 characters).
-      placeholder: Cozy Harvest RPG
+      placeholder: Goozz Harvest RPG
     validations:
       required: true
 
@@ -23,7 +23,7 @@ body:
     attributes:
       label: Short Description / Tagline
       description: One concise sentence describing what players or users do (10-220 characters).
-      placeholder: A cozy top-down farming RPG featuring drag-and-drop inventory, crafting benches, and live day-night quests.
+      placeholder: A top-down farming RPG featuring drag-and-drop inventory, crafting benches, and live day-night quests.
     validations:
       required: true
 
@@ -45,7 +45,7 @@ body:
     attributes:
       label: Open-Source GitHub Repository URL
       description: Must be a public GitHub repository with an OSI-approved LICENSE file at the root.
-      placeholder: https://github.com/your-handle/cozy-harvest-rpg
+      placeholder: https://github.com/your-handle/goozz-harvest-rpg
     validations:
       required: true
 
@@ -54,7 +54,7 @@ body:
     attributes:
       label: Live Playable / Demo URL
       description: Public HTTPS URL where anyone can play or try the project (no localhost or private links).
-      placeholder: https://cozy-harvest-rpg.vercel.app
+      placeholder: https://goozz-harvest-rpg.vercel.app
     validations:
       required: true
 
@@ -82,23 +82,23 @@ body:
       required: true
 
   - type: dropdown
-    id: cozyUsage
+    id: goozzUsage
     attributes:
-      label: How does it use Cozy UI?
-      description: Primary Cozy UI integration method in your project.
+      label: How does it use Goozz UI?
+      description: Primary Goozz UI integration method in your project.
       options:
-        - npm (@0xtrou/cozy-ui)
-        - shadcn GitHub Registry (Cozy-UI-Framework/cozy-ui/...)
-        - Cozy Spatial (@0xtrou/cozy-ui/spatial)
-        - CSS only (cozy.css / cz-*)
+        - npm (@goozz-ui/ui)
+        - shadcn GitHub Registry (goozz-ui/goozz-ui/...)
+        - Goozz Spatial (@goozz-ui/ui/spatial)
+        - CSS only (goozz.css / gz-*)
     validations:
       required: true
 
   - type: input
-    id: cozyProofPath
+    id: goozzProofPath
     attributes:
-      label: Cozy UI Proof File Path (optional)
-      description: Repo-relative path to a file that imports or uses Cozy UI (helpful for monorepos, e.g. apps/web/package.json or src/App.tsx).
+      label: Goozz UI Proof File Path (optional)
+      description: Repo-relative path to a file that imports or uses Goozz UI (helpful for monorepos, e.g. apps/web/package.json or src/App.tsx).
       placeholder: package.json
     validations:
       required: false
@@ -108,7 +108,7 @@ body:
     attributes:
       label: Preview Screenshot / GIF URL (optional)
       description: Direct HTTPS link to a PNG, JPEG, WebP, or GIF preview image.
-      placeholder: https://raw.githubusercontent.com/your-handle/cozy-harvest-rpg/main/preview.png
+      placeholder: https://raw.githubusercontent.com/your-handle/goozz-harvest-rpg/main/preview.png
     validations:
       required: false
 
@@ -140,5 +140,5 @@ body:
           required: true
         - label: The live URL is playable/accessible over HTTPS without paywalls or login blockers.
           required: true
-        - label: The project genuinely uses Cozy UI (verifiable in the repository source or manifests).
+        - label: The project genuinely uses Goozz UI (verifiable in the repository source or manifests).
           required: true

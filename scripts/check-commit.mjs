@@ -18,7 +18,7 @@ if (!pattern.test(msg)) {
   console.error(
     `Invalid commit message: "${msg}"\n` +
       `Expected Conventional Commits format, e.g.:\n` +
-      `  feat(showcase): add My Cozy Game\n` +
+      `  feat(showcase): add My Goozz Game\n` +
       `  chore(ci): update verifier timeout\n` +
       `Allowed types: ${TYPES.replaceAll("|", ", ")}`,
   );

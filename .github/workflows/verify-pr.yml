@@ -1,4 +1,4 @@
-name: Verify Awesome Cozy UI
+name: Verify Awesome Goozz UI
 
 on:
   pull_request:
@@ -27,7 +27,7 @@ jobs:
         run: pnpm test
       - name: Verify README is synced with data/projects.json
         run: pnpm readme:check
-      - name: Verify open-source repos, licenses, live URLs & Cozy UI usage
+      - name: Verify open-source repos, licenses, live URLs & Goozz UI usage
         id: verify
         continue-on-error: true
         env:
@@ -42,7 +42,7 @@ jobs:
           script: |
             const fs = require("node:fs");
             const body = fs.readFileSync("verify-report.md", "utf8");
-            const marker = "<!-- awesome-cozy-ui-verify -->";
+            const marker = "<!-- awesome-goozz-ui-verify -->";
             const comments = await github.rest.issues.listComments({
               owner: context.repo.owner,
               repo: context.repo.repo,
